@@ -1,0 +1,69 @@
+
+<div class="relative h-screen w-screen overflow-hidden">
+  <!-- Background Image -->
+  <div class="absolute inset-0 z-0">
+    <img [src]="sessionData().imageUrl" alt="Meditation Background" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 flex flex-col h-full text-white p-4 sm:p-8">
+    <!-- Header -->
+    <header class="flex justify-between items-center">
+      <h2 class="text-2xl font-bold">Your Guided Session</h2>
+      <button (click)="goBack()" class="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg backdrop-blur-md transition">
+        End Session
+      </button>
+    </header>
+
+    <!-- Script Display -->
+    <main class="flex-grow flex items-center justify-center">
+      <div class="max-w-4xl text-center">
+        <p class="text-2xl sm:text-3xl md:text-4xl leading-relaxed font-serif transition-opacity duration-1000" [class.opacity-0]="playerState() === 'idle'" [class.opacity-100]="playerState() !== 'idle'">
+          {{ currentParagraph() }}
+        </p>
+      </div>
+    </main>
+
+    <!-- Controls & Progress -->
+    <footer class="w-full max-w-4xl mx-auto pb-4">
+      <!-- Progress Bar -->
+      <div class="w-full bg-white/20 rounded-full h-2.5 mb-4">
+        <div class="bg-white h-2.5 rounded-full transition-all duration-500" [style.width.%]="progress()"></div>
+      </div>
+
+      <!-- Control Buttons -->
+      <div class="flex justify-center items-center space-x-4">
+        @if (playerState() === 'idle') {
+          <button (click)="play()" class="w-20 h-20 rounded-full bg-white/30 hover:bg-white/40 flex items-center justify-center backdrop-blur-md transition transform hover:scale-110">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white ml-1" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        }
+        @if (playerState() === 'playing') {
+          <button (click)="pause()" class="w-20 h-20 rounded-full bg-white/30 hover:bg-white/40 flex items-center justify-center backdrop-blur-md transition transform hover:scale-110">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        }
+        @if (playerState() === 'paused') {
+          <button (click)="play()" class="w-20 h-20 rounded-full bg-white/30 hover:bg-white/40 flex items-center justify-center backdrop-blur-md transition transform hover:scale-110">
+             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white ml-1" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        }
+        @if (playerState() === 'finished') {
+          <div class="text-center">
+            <p class="text-lg">Session Complete</p>
+            <button (click)="goBack()" class="mt-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg backdrop-blur-md transition">
+              Create New
+            </button>
+          </div>
+        }
+      </div>
+    </footer>
+  </div>
+</div>
